@@ -3,7 +3,7 @@
 const CFG = {
   title: 'Nouvelle demande de téléservice',
   subtitle: 'Les champs marqués d’un astérisque sont obligatoires. Votre demande sera vérifiée avant intégration au référentiel.',
-  table: 'Demandes2', // ID exact de la table cible (Données brutes). Verrouillé : le widget n'écrit jamais ailleurs
+  table: 'Demandes', // ID exact de la table cible (Données brutes). Verrouillé : le widget n'écrit jamais ailleurs
   dirParent: ''   // colonne « DG » de la table Directions ; vide = détection automatique
 };
 // a = noms de colonnes acceptés (sans accents ni espaces) ; add = ajout d'une nouvelle valeur autorisé
@@ -121,7 +121,7 @@ function ctl(f) {
   }
   if (kd === 'pills') return `<div class="pl">${OPT[k].map(o => `<button type="button" class="pill${v.includes(o.v) ? ' on' : ''}" data-a="pill" data-k="${k}" data-v="${esc(o.v)}" aria-pressed="${v.includes(o.v)}">${esc(o.l)}</button>`).join('')}</div>`;
   const arr = kd === 'combo' ? (v ? [v] : []) : v;
-  const ph = f.ph ? (arr.length ? 'Ajouter un autre…' : f.ph) : 'Choisir ou saisir une nouvelle valeur';
+  const ph = f.ph ? (arr.length ? 'Ajouter un autre…' : f.ph) : '';
   return `<div class="tg"><div class="tc">${arr.map(x => { const kn = known(k, x); return `<span class="ck${kn ? '' : ' new'}">${esc(x)}${kn ? '' : '<i>nouveau</i>'}<button type="button" data-a="rm" data-k="${k}" data-v="${esc(x)}" aria-label="Retirer">✕</button></span>`; }).join('')}${kd === 'combo' && arr.length ? '' :
     `<input class="tin" type="text" data-t="${k}" value="${esc(T[k] || '')}" placeholder="${esc(ph)}" autocomplete="off">`}</div><div class="sg" id="sg-${k}" hidden></div></div>`;
 }
