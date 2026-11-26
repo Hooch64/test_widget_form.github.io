@@ -69,7 +69,7 @@ async function init() {
   grist.ready({requiredAccess: 'full'});
   try {
     TID = CFG.table;
-    if (!TID) { try { TID = await grist.selectedTable.getTableId(); } catch (e) { TID = 'Demandes'; } }
+    if (!TID) { try { TID = await grist.selectedTable.getTableId(); } catch (e) { TID = 'Demandes2'; } }
     const [tt, tc] = await Promise.all([grist.docApi.fetchTable('_grist_Tables'), grist.docApi.fetchTable('_grist_Tables_column')]);
     const TB = rows(tt), CL = rows(tc), byId = new Map(CL.map(c => [c.id, c]));
     const trow = TB.find(t => t.tableId === TID);
