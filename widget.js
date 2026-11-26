@@ -3,7 +3,7 @@
 const CFG = {
   title: 'Nouvelle demande de téléservice',
   subtitle: 'Les champs marqués d’un astérisque sont obligatoires. Votre demande sera vérifiée avant intégration au référentiel.',
-  table: 'Demandes', // ID exact de la table cible (Données brutes). Verrouillé : le widget n'écrit jamais ailleurs
+  table: 'Demandes2', // ID exact de la table cible (Données brutes). Verrouillé : le widget n'écrit jamais ailleurs
   dirParent: ''   // colonne « DG » de la table Directions ; vide = détection automatique
 };
 // a = noms de colonnes acceptés (sans accents ni espaces) ; add = ajout d'une nouvelle valeur autorisé
@@ -69,7 +69,7 @@ async function init() {
   grist.ready({requiredAccess: 'full'});
   try {
     TID = CFG.table;
-    if (!TID) { try { TID = await grist.selectedTable.getTableId(); } catch (e) { TID = 'Demandes'; } }
+    if (!TID) { try { TID = await grist.selectedTable.getTableId(); } catch (e) { TID = 'Demandes2'; } }
     const [tt, tc] = await Promise.all([grist.docApi.fetchTable('_grist_Tables'), grist.docApi.fetchTable('_grist_Tables_column')]);
     const TB = rows(tt), CL = rows(tc), byId = new Map(CL.map(c => [c.id, c]));
     const trow = TB.find(t => t.tableId === TID);
