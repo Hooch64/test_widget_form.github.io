@@ -35,6 +35,7 @@ select:disabled{opacity:.55}
 .ck i{font-style:normal;font-size:10px;color:var(--nw);font-weight:600}
 .ck button{border:0;background:none;color:var(--mu);padding:0 4px}
 .sg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;max-height:230px;overflow:auto;background:var(--pn);border:1px solid var(--bd);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.sg.up{top:auto;bottom:calc(100% + 4px)}
 .sg[hidden]{display:none}
 .sg button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 12px}
 .sg button:hover{background:var(--in)}
