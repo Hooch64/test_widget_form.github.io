@@ -3,7 +3,7 @@
 const CFG = {
   title: 'Nouvelle demande de téléservice',
   subtitle: 'Les champs marqués d’un astérisque sont obligatoires. Votre demande sera vérifiée avant intégration au référentiel.',
-  table: 'Demandes2', // ID exact de la table cible (Données brutes). Verrouillé : le widget n'écrit jamais ailleurs
+  table: 'Demandes', // ID exact de la table cible (Données brutes). Verrouillé : le widget n'écrit jamais ailleurs
   dirParent: ''   // colonne « DG » de la table Directions ; vide = détection automatique
 };
 // a = noms de colonnes acceptés (sans accents ni espaces) ; add = ajout d'une nouvelle valeur autorisé
@@ -30,9 +30,9 @@ const FIELDS = [
   {k:'categorie', l:'Catégorie', a:['categorie'], req:1},
   {k:'paiement', l:'Paiement en ligne', a:['paiementenligne'], req:1},
   {k:'heberg', l:'Mode d’hébergement', a:['modedhebergement','modehebergement'], req:1},
-  {k:'progiciel', l:'Progiciel support', a:['progicielsupport'], add:1},
-  {k:'editeur', l:'Raison sociale éditeur', a:['raisonsocialediteur','raisonsocialeediteur','editeur'], add:1},
-  {k:'appMetier', l:'Application métier', a:['applicationmetier'], add:1}
+  {k:'progiciel', l:'Progiciel support', a:['progicielsupport'], add:1, up:1},
+  {k:'editeur', l:'Raison sociale éditeur', a:['raisonsocialediteur','raisonsocialeediteur','editeur'], add:1, up:1},
+  {k:'appMetier', l:'Application métier', a:['applicationmetier'], add:1, up:1}
 ];
 const SECT = [
   ['Identification', [['titreTech',6],['titre',6],['url',12],['desc',12]]],
@@ -69,7 +69,7 @@ async function init() {
   grist.ready({requiredAccess: 'full'});
   try {
     TID = CFG.table;
-    if (!TID) { try { TID = await grist.selectedTable.getTableId(); } catch (e) { TID = 'Demandes2'; } }
+    if (!TID) { try { TID = await grist.selectedTable.getTableId(); } catch (e) { TID = 'Demandes'; } }
     const [tt, tc] = await Promise.all([grist.docApi.fetchTable('_grist_Tables'), grist.docApi.fetchTable('_grist_Tables_column')]);
     const TB = rows(tt), CL = rows(tc), byId = new Map(CL.map(c => [c.id, c]));
     const trow = TB.find(t => t.tableId === TID);
@@ -141,6 +141,8 @@ function drawSg(k) {
   el.innerHTML = (add ? `<button type="button" class="ad" data-a="sg" data-k="${k}" data-v="${esc(t)}">Ajouter « ${esc(t)} »</button>` : '') +
     list.map(o => `<button type="button" data-a="sg" data-k="${k}" data-v="${esc(o.v)}">${esc(o.l)}</button>`).join('');
   el.hidden = !(O[k] && el.innerHTML);
+  const r = el.parentElement.getBoundingClientRect(); // vers le haut si demandé (up:1) ou s'il manque de la place en bas
+  el.classList.toggle('up', !!FM[k].up || (innerHeight - r.bottom - 70 < 240 && r.top > 240));
 }
 
 function addVal(k, val, focus) {
